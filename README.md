@@ -54,10 +54,11 @@ LookBook-main/
 │   └── WardrobeCanvas.tsx # Visual lookbook upload & drop canvas
 ├── server/              # Express backend
 │   ├── models/          # MongoDB schemas (User, Chat, LoginHistory)
+│   ├── services/        # Server-side Gemini AI service
 │   ├── index.js         # API routes & static file server
 │   └── package.json
-├── services/            # Frontend services
-│   ├── geminiService.ts # Gemini AI calls, prompts & link generators
+├── services/            # Frontend API clients
+│   ├── geminiService.ts # Frontend client calling backend /api/gemini
 │   └── mongoService.ts  # Chat history synchronization with backend
 ├── App.tsx              # Main application entry & state management
 ├── vite.config.ts       # Vite build & API proxy configuration
@@ -84,8 +85,7 @@ cd Racan-Ai
 ### 3. Configure Environment Variables
 Create a `.env` file in the project root:
 ```env
-# Google Gemini API Key
-VITE_GEMINI_API_KEY=your_gemini_api_key
+# Google Gemini API Key (server-side only)
 GEMINI_API_KEY=your_gemini_api_key
 
 # MongoDB Connection
@@ -133,8 +133,7 @@ npm run dev
    - **Build Command**: `npm run build`
    - **Start Command**: `npm start`
 5. Scroll down to **Environment Variables** and add:
-   - `VITE_GEMINI_API_KEY`: *(Your Google Gemini API Key)*
-   - `GEMINI_API_KEY`: *(Your Google Gemini API Key)*
+   - `GEMINI_API_KEY`: *(Your Google Gemini API Key — server-side only, do NOT set `VITE_GEMINI_API_KEY`)*
    - `MONGODB_URI`: *(Your MongoDB Atlas connection URI)*
    - `DB_NAME`: `Racan_ai_Beta`
    - `VITE_GOOGLE_CLIENT_ID`: `1016992325869-6cp70c0i19v26guldo1bh04d1samekcl.apps.googleusercontent.com`

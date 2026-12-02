@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@google/genai": "^1.30.0",
     "@perplexity-ai/perplexity_ai": "^0.16.0",
     "@react-oauth/google": "^0.12.2",
     "@tailwindcss/postcss": "^4.1.17",

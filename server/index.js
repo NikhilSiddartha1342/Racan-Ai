@@ -107,6 +107,32 @@ app.get('/api/chats/:sessionId', async (req, res) => {
 
 const User = require('./models/User');
 const LoginHistory = require('./models/LoginHistory');
+const { generateStylistReply } = require('./services/geminiService');
+
+// Gemini AI Proxy Route (keeps GEMINI_API_KEY strictly server-side)
+app.post('/api/gemini', async (req, res) => {
+    try {
+        const { currentMessage, images, isShopMode } = req.body || {};
+
+        if (currentMessage !== undefined && typeof currentMessage !== 'string') {
+            return res.status(400).json({ error: 'Invalid currentMessage format' });
+        }
+        if (images !== undefined && !Array.isArray(images)) {
+            return res.status(400).json({ error: 'Invalid images format' });
+        }
+
+        const reply = await generateStylistReply({
+            currentMessage,
+            images,
+            isShopMode: Boolean(isShopMode),
+        });
+
+        res.status(200).json(reply);
+    } catch (err) {
+        console.error('Gemini API Error:', err?.message || err);
+        res.status(500).json({ error: 'Failed to generate AI response' });
+    }
+});
 
 // ... existing imports ...
 
